@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Misi Cari Serangga</title>
+
+<style>
+body {
+  font-family: 'Comic Sans MS', cursive;
+  text-align: center;
+  margin: 0;
+  background: linear-gradient(to bottom, #e1bee7, #b2ebf2);
+}
+
+h1 {
+  color: #6a1b9a;
+  font-size: 5vw;
+}
+
+/* RESPONSIVE GAME AREA */
+#gameArea {
+  position: relative;
+  width: 95%;
+  max-width: 600px;
+  margin: auto;
+}
+
+#background {
+  width: 100%;
+  border-radius: 15px;
+}
+
+/* SERANGGA */
+.insect {
+  position: absolute;
+  width: 12%;
+  min-width: 40px;
+  max-width: 70px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+/* Hover (desktop je) */
+.insect:hover {
+  transform: scale(1.2);
+  filter: drop-shadow(0 0 10px yellow);
+}
+
+/* Animasi ringan */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+  100% { transform: translateY(0px); }
+}
+
+.insect {
+  animation: float 2s infinite;
+}
+
+/* TEKS */
+#instruction {
+  font-size: 5vw;
+  margin: 10px;
+  cursor: pointer;
+  color: #4a148c;
+}
+
+#message {
+  font-size: 4.5vw;
+  margin-top: 10px;
+}
+
+/* BUTTON */
+button {
+  padding: 12px 20px;
+  font-size: 4vw;
+  border-radius: 12px;
+  background: #ff80ab;
+  border: none;
+  cursor: pointer;
+  margin: 10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1 id="levelTitle">Level 1</h1>
+
+<!-- TEKS BOLEH KLIK (AUDIO) -->
+<div id="instruction" onclick="playAudio()">
+Cari: ULAT 🐛 (Tekan untuk dengar)
+</div>
+
+<div id="gameArea">
+  <img id="background" src="BACKGROUND.jpg">
+
+  <!-- GUNA % SUPAYA RESPONSIVE -->
+  <img src="ulat.png" class="insect" style="top:20%; left:40%;" onclick="checkAnswer('ulat', this)">
+  <img src="lalat.png" class="insect" style="top:45%; left:70%;" onclick="checkAnswer('lalat', this)">
+  <img src="lebah.png" class="insect" style="top:25%; left:15%;" onclick="checkAnswer('lebah', this)">
+  <img src="semut.png" class="insect" style="top:70%; left:50%;" onclick="checkAnswer('semut', this)">
+</div>
+
+<p id="message"></p>
+<button onclick="nextLevel()">Next</button>
+
+<!-- AUDIO BETUL SALAH -->
+<audio id="correctSound" src="https://cdn.pixabay.com/audio/2022/03/15/audio_115b9b0d7c.mp3"></audio>
+<audio id="wrongSound" src="https://cdn.pixabay.com/audio/2022/03/15/audio_1c6e8c1b52.mp3"></audio>
+
+<!-- AUDIO SERANGGA -->
+<audio id="ulatAudio" src="ulat.mp3"></audio>
+<audio id="lalatAudio" src="lalat.mp3"></audio>
+<audio id="lebahAudio" src="lebah.mp3"></audio>
+<audio id="semutAudio" src="semut.mp3"></audio>
+
+<script>
+
+let level = 1;
+let score = 0;
+
+/* AUDIO PERKATAAN */
+function playAudio() {
+  if (level === 1) document.getElementById("ulatAudio").play();
+  if (level === 2) document.getElementById("lalatAudio").play();
+  if (level === 3) document.getElementById("lebahAudio").play();
+  if (level === 4) document.getElementById("semutAudio").play();
+}
+
+/* CHECK JAWAPAN */
+function checkAnswer(clicked, element) {
+  let correct;
+
+  if (level === 1) correct = "ulat";
+  if (level === 2) correct = "lalat";
+  if (level === 3) correct = "lebah";
+  if (level === 4) correct = "semut";
+
+  if (clicked === correct) {
+    document.getElementById("message").innerHTML = "✅ Betul!";
+    document.getElementById("correctSound").play();
+
+    element.style.transform = "scale(1.4)";
+    element.style.filter = "drop-shadow(0 0 20px gold)";
+    score++;
+  } else {
+    document.getElementById("message").innerHTML = "❌ Cuba lagi!";
+    document.getElementById("wrongSound").play();
+  }
+}
+
+/* NEXT LEVEL */
+function nextLevel() {
+  level++;
+
+  if (level > 4) {
+    document.getElementById("levelTitle").innerHTML = "🎉 Tahniah!";
+    document.getElementById("instruction").innerHTML = "Anda berjaya!";
+    document.getElementById("message").innerHTML = "Skor: " + score + "/4";
+    return;
+  }
+
+  let instructionText = "";
+
+  if (level === 2) instructionText = "Cari: LALAT 🪰 (Tekan untuk dengar)";
+  if (level === 3) instructionText = "Cari: LEBAH 🐝 (Tekan untuk dengar)";
+  if (level === 4) instructionText = "Cari: SEMUT 🐜 (Tekan untuk dengar)";
+
+  document.getElementById("levelTitle").innerHTML = "Level " + level;
+  document.getElementById("instruction").innerHTML = instructionText;
+  document.getElementById("message").innerHTML = "";
+}
+
+</script>
+
+</body>
+</html>
